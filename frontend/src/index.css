@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/*
+ * Global base styles. Tailwind (v4, imported above) provides the utility
+ * classes used throughout the components; this file only sets a few
+ * app-wide fundamentals that are awkward to express as utilities.
+ *
+ * The calculator uses a dark, high-contrast theme by default for a crisp,
+ * glare-free numeric readout — the kind of display scientific/engineering
+ * users expect.
+ */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular figures keep digits aligned as the display value changes width —
+   important for a calculator readout that updates on every keystroke. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The main readout stays horizontally scrollable for the rare extra-long value,
+   but the scrollbar chrome is hidden so the number reads as clean, text-only
+   output — no visible gray scroll/adjustment handle beside the digits. */
+.scrollbar-none {
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none; /* WebKit / Blink */
+}

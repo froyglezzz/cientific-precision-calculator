@@ -1,0 +1,9 @@
+# Keep the build context minimal and reproducible.
+Dockerfile
+.dockerignore
+*.md
+/bin/
+/out/
+*.test
+*.out
+coverage.out

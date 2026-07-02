@@ -1,0 +1,39 @@
+# One-command full-stack bring-up:  docker compose up --build
+#
+# Topology:
+#   browser ──▶ frontend (nginx :80, published on host :3000)
+#                    │  proxies /api/* ──▶ backend (Go :8080)
+#   The nginx reverse proxy makes the browser talk to a single origin, so there
+#   is no CORS in the containerised setup. Port 8080 is still published so the
+#   API can be exercised directly (curl / Postman).
+
+services:
+  backend:
+    build:
+      context: ./backend
+    image: calculator-backend
+    container_name: calculator-backend
+    environment:
+      PORT: "8080"
+      CORS_ALLOWED_ORIGIN: "*"
+    ports:
+      - "8080:8080" # exposed for direct API testing; the frontend uses the internal network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    image: calculator-frontend
+    container_name: calculator-frontend
+    depends_on:
+      backend:
+        condition: service_healthy # wait until the API is actually ready
+    ports:
+      - "3000:80"
+    restart: unless-stopped
